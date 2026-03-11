@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wynncraft 2.0 | Mythic Hunting Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #030712; color: #94a3b8; scroll-behavior: smooth; }
+        .header-font { font-family: 'Orbitron', sans-serif; }
+        .glass { background: rgba(17, 24, 39, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .tier-tag { font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase; margin-bottom: 8px; display: inline-block; }
+        
+        /* Цвета маяков */
+        .aqua { color: #22d3ee; font-weight: 700; }
+        .blue { color: #3b82f6; font-weight: 700; }
+        .orange { color: #f97316; font-weight: 700; }
+        .red { color: #ef4444; font-weight: 700; }
+        .white { color: #ffffff; font-weight: 700; }
+        .purple { color: #a855f7; font-weight: 700; }
+        .grey { color: #cbd5e1; font-weight: 700; text-shadow: 0 0 5px rgba(203, 213, 225, 0.2); }
+        .dark-grey { color: #64748b; font-weight: 700; }
+        .yellow { color: #eab308; font-weight: 700; }
+        .green { color: #22c55e; font-weight: 700; }
+        .rainbow { 
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8f00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .cat-good { background: #059669; color: white; }
+        .cat-extra { background: #db2777; color: white; }
+        .cat-situational { background: #2563eb; color: white; }
+        .cat-normal { background: #ca8a04; color: white; }
+        .cat-bad { background: #dc2626; color: white; }
+        .cat-end { background: #475569; color: white; }
+
+        .strat-card { border: 1px solid rgba(255,255,255,0.05); background: linear-gradient(145deg, #111827 0%, #030712 100%); transition: 0.3s; }
+        .step-num { width: 22px; height: 22px; background: #334155; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; color: white; font-weight: bold; flex-shrink: 0; }
+    </style>
+</head>
+<body class="pb-20">
+
+    <header class="sticky top-0 z-50 glass border-b border-white/5 py-3">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="header-font text-lg font-bold text-white italic tracking-tighter">WYNNCRAFT <span class="text-cyan-500">LOOTRUNNER</span></div>
+            <nav class="hidden md:flex gap-8 text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                <a href="#missions" class="hover:text-white transition">Миссии</a>
+                <a href="#strats" class="hover:text-white transition">Стратегии</a>
+                <a href="#wiki" class="hover:text-white transition">Wiki Гайд</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 mt-10 space-y-16">
+
+        <section id="missions">
+            <h2 class="header-font text-white text-xl mb-8 flex items-center gap-3">
+                <i class="fas fa-tasks text-cyan-500 text-sm"></i> ТИР-ЛИСТ МИССИЙ
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                
+                <div class="glass p-5 rounded-2xl border-l-4 border-emerald-500">
+                    <span class="tier-tag cat-good">ХОРОШИЕ (Всегда брать)</span>
+                    <ul class="space-y-4 text-xs text-slate-300">
+                        <li><b class="text-white">Ultimate Sacrifice:</b> +1 Sac и +2 Rerolls. <span class="opacity-60 italic">(Если таймер < 120с, теряешь Boon).</span></li>
+                        <li><b class="text-white">Safety Seeker:</b> -1 выбор маяка, зато +1 Sac и +2 Rerolls.</li>
+                        <li><b class="text-white">Redemption:</b> Чистый +1 Sacrifice.</li>
+                        <li><b class="text-white">High Roller:</b> Чистые +2 Rerolls.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl border-l-4 border-pink-500">
+                    <span class="tier-tag cat-extra">ДОП. НАГРАДЫ (Пуллы)</span>
+                    <ul class="space-y-4 text-xs text-slate-300">
+                        <li><b class="text-white">Jester's Trick:</b> После 20 предметов: +3 Pulls / +1 Boon / +30s.</li>
+                        <li><b class="text-white">Complete Chaos:</b> 80% шанс на доп. награду маяка.</li>
+                        <li><b class="text-white">Chronokinesis:</b> Сундуки дают +1 Pull, но едят 10с времени.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl border-l-4 border-blue-500">
+                    <span class="tier-tag cat-situational">СИТУАТИВНЫЕ</span>
+                    <ul class="space-y-4 text-xs text-slate-300">
+                        <li><b class="text-white">Materialism:</b> Все этапы получают эффект <span class="yellow">Yellow</span> маяка.</li>
+                        <li><b class="text-white">Hoarder:</b> Каждые 20 предметов дают случайный Boon.</li>
+                        <li><b class="text-white">Cleansing Ritual/Greed:</b> Снимают проклятия (Curses) за прохождение.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl border-l-4 border-yellow-600">
+                    <span class="tier-tag cat-normal">НОРМАЛЬНЫЕ</span>
+                    <ul class="space-y-4 text-xs text-slate-300">
+                        <li><b class="text-white">Orphion's Grace:</b> Баффы теперь на 50% сильнее.</li>
+                        <li><b class="text-white">Inner Peace:</b> Проклятия работают в полсилы.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl border-l-4 border-red-600">
+                    <span class="tier-tag cat-bad">ПЛОХИЕ (Избегать)</span>
+                    <ul class="space-y-3 text-[11px] text-slate-400">
+                        <li><b>Treasure Hunting:</b> <span class="red">Red</span> маяки дают 1 бафф из 2.</li>
+                        <li><b>Stasis:</b> Таймер не падает во время выбора маяка.</li>
+                        <li><b>Gourmand:</b> Получаешь реролл маяка при взятии баффа.</li>
+                        <li><b>Backup Beat:</b> +360с времени = +1 реролл маяка.</li>
+                        <li><b>Porphyrophobia:</b> <span class="blue">Blue</span> маяки дают +1 пулл.</li>
+                        <li><b>Equilibrium:</b> Рандомный бафф за каждые 2 проклятия.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-5 rounded-2xl border-l-4 border-slate-600">
+                    <span class="tier-tag cat-end">ТОЛЬКО В КОНЦЕ</span>
+                    <ul class="space-y-4 text-xs text-slate-500 italic">
+                        <li><b>Gambling Beast:</b> Ест 300с времени за +1 Reroll.</li>
+                        <li><b>Warmth Devourer:</b> Отключает <span class="blue">Blue</span> маяки. Ест бафф за каждый этап.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="strats">
+            <h2 class="header-font text-white text-xl mb-8 flex items-center gap-3">
+                <i class="fas fa-chess text-cyan-500 text-sm"></i> СТРАТЕГИИ ДЛЯ РАНОВ
+            </h2>
+            <div class="grid lg:grid-cols-2 gap-8">
+                
+                <div class="strat-card rounded-3xl p-8 relative overflow-hidden">
+                    <h3 class="header-font text-emerald-400 mb-6 uppercase tracking-tighter">1. Sac Stacking (Накопительная)</h3>
+                    <div class="space-y-6 text-sm">
+                        <div class="flex gap-4"><div class="step-num">1</div>
+                            <div>
+                                <b>Старт (1-4):</b> <span class="blue">Blue</span> / <span class="orange">Orange</span> маяки. <span class="aqua">Aqua</span> стак на <span class="orange">Orange</span>. Миссия на Sacrifice.
+                                <div class="mt-2 p-2 bg-white/5 rounded border border-white/5 text-[11px]">
+                                    <span class="text-emerald-400 font-bold uppercase block mb-1">Лучшие миссии:</span>
+                                    Ultimate Sacrifice, Safety Seeker, Redemption, Warmth Devourer
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex gap-4"><div class="step-num">2</div><div><b>Этап 8:</b> Нужен <span class="rainbow">Rainbow</span>. Потом <span class="aqua">Aqua</span> + <span class="white">White</span>. Если нет <span class="white">White</span> — <span class="aqua">Aqua</span> + <span class="red">Red</span>.</div></div>
+                        <div class="flex gap-4"><div class="step-num">3</div><div><b>Этап 8-30:</b> Собери 3 миссии на Sacrifice. Четвертая — на Reroll. Иди через <span class="purple">Purple</span>.</div></div>
+                        <div class="bg-emerald-500/10 p-4 rounded-xl border border-emerald-500/20">
+                            <p class="text-xs font-bold text-emerald-300 mb-2 italic">ФИНАЛЬНЫЙ РАН:</p>
+                            <p class="text-[11px] text-slate-300">Приоритет: Rerolls. Лучшие: <span class="text-white">Gambling Beast, High Roller, Ultimate Sacrifice, Safety Seeker.</span> Если взял Gambling — <span class="aqua">Aqua</span> + <span class="green">Green</span>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strat-card rounded-3xl p-8 relative overflow-hidden text-sm">
+                    <h3 class="header-font text-amber-500 mb-6 uppercase tracking-tighter">2. Materialism (Лут в процессе)</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-4"><div class="step-num">1</div><div><b>Старт:</b> Обязан поймать <span class="text-white font-bold">Materialism, Hoarder или Ritual</span>. <span class="text-red-400">Нет миссии — Kill Run (Ресет).</span></div></div>
+                        <div class="flex gap-4"><div class="step-num">2</div><div><b>Логика маяков:</b>
+                            <ul class="mt-2 space-y-2 text-[11px]">
+                                <li>- Все 3 миссии: <span class="aqua">Aqua</span> + <span class="purple">Purple</span> (ИДЕАЛ).</li>
+                                <li>- Только Materialism: <span class="aqua">Aqua</span> + <span class="red">Red</span>.</li>
+                                <li>- Только Hoarder: <span class="aqua">Aqua</span> + <span class="yellow">Yellow</span> + <span class="green">Green</span>.</li>
+                            </ul>
+                        </div></div>
+                        <div class="flex gap-4"><div class="step-num">3</div><div><b>Прохождение:</b> Ищи <span class="rainbow">Rainbow</span> -> <span class="aqua">Aqua</span> + <span class="white">White</span>. Ран до 100+ этапов.</div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="wiki" class="space-y-8">
+            <h2 class="header-font text-white text-xl flex items-center gap-3">
+                <i class="fas fa-book-open text-cyan-500 text-sm"></i> WIKI: КРАТКИЙ КУРС
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass p-6 rounded-3xl border border-white/5">
+                    <h3 class="header-font text-slate-200 text-sm mb-4 flex items-center gap-2">
+                        <i class="fas fa-bolt text-amber-400"></i> SHORT RUNS (Быстрые)
+                    </h3>
+                    <p class="text-xs leading-relaxed mb-4">Основаны на <span class="grey">Grey Beacons</span>. Позволяют быстро вынести награды.</p>
+                    <ul class="space-y-3 text-[11px] text-slate-400">
+                        <li><i class="fas fa-check text-cyan-500 mr-2"></i> Никогда не бери <span class="grey">Grey</span> без баффа. Стакай с <span class="aqua">Aqua</span> (для 2+ рероллов).</li>
+                        <li><i class="fas fa-check text-cyan-500 mr-2"></i> Взял <span class="grey">Grey</span> — заканчивай ран. Складывай проклятия и пуллы.</li>
+                        <li><i class="fas fa-check text-cyan-500 mr-2"></i> Цель — до 20 испытаний. Если дали <span class="dark-grey">Dark Grey</span> в начале — бери и беги к выходу.</li>
+                        <li class="text-red-400"><i class="fas fa-ban mr-2"></i> Не бери <span class="blue">Blue</span> и <span class="dark-grey">Black</span> маяки.</li>
+                    </ul>
+                </div>
+
+                <div class="glass p-6 rounded-3xl border border-white/5">
+                    <h3 class="header-font text-slate-200 text-sm mb-4 flex items-center gap-2">
+                        <i class="fas fa-hourglass-start text-purple-400"></i> LONG RUNS (Долгие)
+                    </h3>
+                    <p class="text-xs leading-relaxed mb-4">Начинай с <span class="orange">Orange</span>. <b>Продолжать</b> стоит, если выпал <span class="rainbow">Rainbow</span> или жирный стак <span class="white">White</span> (+10 эт).</p>
+                    
+                    <div class="text-[11px] space-y-4">
+                        <div class="bg-white/5 p-3 rounded-xl">
+                            <b class="text-white block mb-1">Ранняя игра:</b>
+                            Стакай <span class="grey">Grey</span> до +2 рероллов. Бери доп. выборы маяков через <span class="orange">Orange</span> (4 выбора — топ). Нужен <span class="rainbow">Rainbow</span>.
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-xl">
+                            <b class="text-white block mb-1">Середина (15-35 эт):</b>
+                            <span class="blue">Blue</span> маяков станет мало. Используй <span class="white">White</span> и <span class="red">Red</span>, чтобы не кончились этапы, и <span class="green">Green</span> для времени.
+                        </div>
+                        <div class="bg-purple-500/10 p-3 rounded-xl border border-purple-500/20">
+                            <b class="text-purple-300 block mb-1 uppercase">Поздняя игра (35+ эт):</b>
+                            Стакай <span class="purple">Purple</span> бесконечно. Если мобы давят — бери <span class="blue">Blue</span> для баффов. Цель: 60-80 пуллов.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<h2 class="header-font text-white text-xl flex items-center gap-3">
+                <i class="fas fa-book-open text-cyan-500 text-sm"></i> База о бунах
+            </h2>
+
+            <div class="bg-slate-900/50 p-6 rounded-2xl border border-white/5">		
+                <div class="grid md:grid-cols-4 gap-6 text-[10px] uppercase font-bold tracking-widest text-center">
+                    <div class="bg-white/5 p-3 rounded-xl"><span class="yellow">Yellow</span><br><span class="text-slate-500">Почти всегда мусор</span></div>
+                    <div class="bg-white/5 p-3 rounded-xl"><span class="green">Green</span><br><span class="text-slate-500">Только с <span class="red">Red</span> активным</span></div>
+                    <div class="bg-white/5 p-3 rounded-xl"><span class="grey">Grey</span><br><span class="text-slate-500">Не бери до 13 этапа</span></div>
+                    <div class="bg-white/5 p-3 rounded-xl"><span class="aqua">Aqua</span><br><span class="text-cyan-400">Заряжай им всё редкое</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center mt-20 opacity-20 text-[9px] uppercase tracking-widest pb-10">
+        Wynncraft 2.0 Lootrun Guide | 2026
+    </footer>
+
+</body>
+</html>
